@@ -1,4 +1,5 @@
-import { Check, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Check, RotateCcw } from "lucide-react";
+import { getChapterHrefByName } from "../../data/chapters";
 import {
 	MATERIAL_TYPES,
 	NOTE_CHAPTERS,
@@ -12,6 +13,7 @@ interface FilterGroupProps<T extends string> {
 	selected: readonly T[];
 	counts: Record<T, number>;
 	onToggle: (value: T) => void;
+	getOptionHref?: (value: T) => string;
 	idPrefix: string;
 }
 
@@ -21,6 +23,7 @@ function FilterGroup<T extends string>({
 	selected,
 	counts,
 	onToggle,
+	getOptionHref,
 	idPrefix,
 }: FilterGroupProps<T>) {
 	return (
@@ -32,38 +35,52 @@ function FilterGroup<T extends string>({
 				{options.map((option) => {
 					const isChecked = selected.includes(option);
 					const inputId = `${idPrefix}-${option.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+					const optionHref = getOptionHref ? getOptionHref(option) : undefined;
 					return (
-						<label
-							key={option}
-							htmlFor={inputId}
-							className={`flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm transition-colors ${
-								isChecked
-									? "border-blue-400/40 bg-blue-500/15 text-white"
-									: "border-white/5 bg-white/[0.02] text-slate-300 hover:border-white/15 hover:bg-white/5 hover:text-white"
-							}`}
-						>
-							<span className="flex min-w-0 items-center gap-2.5">
-								<input
-									id={inputId}
-									type="checkbox"
-									checked={isChecked}
-									onChange={() => onToggle(option)}
-									className="sr-only"
-								/>
-								<span
-									aria-hidden="true"
-									className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
-										isChecked
-											? "border-blue-400 bg-gradient-to-br from-blue-500 to-violet-600 text-white"
-											: "border-white/25 bg-[#080D1B]"
-									}`}
-								>
-									{isChecked && <Check className="h-3 w-3" />}
+						<div key={option} className="flex items-center gap-1.5">
+							<label
+								htmlFor={inputId}
+								className={`flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm transition-colors ${
+									isChecked
+										? "border-blue-400/40 bg-blue-500/15 text-white"
+										: "border-white/5 bg-white/[0.02] text-slate-300 hover:border-white/15 hover:bg-white/5 hover:text-white"
+								}`}
+							>
+								<span className="flex min-w-0 items-center gap-2.5">
+									<input
+										id={inputId}
+										type="checkbox"
+										checked={isChecked}
+										onChange={() => onToggle(option)}
+										className="sr-only"
+									/>
+									<span
+										aria-hidden="true"
+										className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+											isChecked
+												? "border-blue-400 bg-gradient-to-br from-blue-500 to-violet-600 text-white"
+												: "border-white/25 bg-[#080D1B]"
+										}`}
+									>
+										{isChecked && <Check className="h-3 w-3" />}
+									</span>
+									<span className="truncate">{option}</span>
 								</span>
-								<span className="truncate">{option}</span>
-							</span>
-							<span className="shrink-0 text-xs text-slate-400">{counts[option]}</span>
-						</label>
+								<span className="shrink-0 text-xs text-slate-400">
+									{counts[option]}
+								</span>
+							</label>
+							{optionHref && (
+								<a
+									href={optionHref}
+									title={`Open ${option} chapter page`}
+									aria-label={`Open ${option} chapter page`}
+									className="inline-flex h-9 w-8 shrink-0 items-center justify-center rounded-xl border border-white/5 bg-white/[0.02] text-slate-400 transition-colors hover:border-blue-400/40 hover:bg-blue-500/15 hover:text-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+								>
+									<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+								</a>
+							)}
+						</div>
 					);
 				})}
 			</div>
@@ -123,6 +140,7 @@ export default function NotesFiltersPanel({
 				selected={selectedChapters}
 				counts={chapterCounts}
 				onToggle={onToggleChapter}
+				getOptionHref={getChapterHrefByName}
 				idPrefix={`${idPrefix}-chapter`}
 			/>
 

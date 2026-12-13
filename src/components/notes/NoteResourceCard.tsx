@@ -1,4 +1,5 @@
 import { Calendar, Download, Eye, FileText, HardDrive } from "lucide-react";
+import { getChapterHrefByName } from "../../data/chapters";
 import type { NoteResource, ViewMode } from "../../data/notes";
 
 interface NoteResourceCardProps {
@@ -28,9 +29,13 @@ export default function NoteResourceCard({
 						<FileText className="h-3.5 w-3.5" aria-hidden="true" />
 						{resource.formatLabel}
 					</span>
-					<span className="rounded-md border border-blue-400/25 bg-blue-500/15 px-2.5 py-0.5 text-xs font-medium text-blue-300">
+					<a
+						href={getChapterHrefByName(resource.chapter)}
+						aria-label={`Open ${resource.chapter} chapter page`}
+						className="rounded-md border border-blue-400/25 bg-blue-500/15 px-2.5 py-0.5 text-xs font-medium text-blue-300 transition-colors hover:border-blue-400/60 hover:bg-blue-500/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+					>
 						{resource.chapter}
-					</span>
+					</a>
 					<span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs font-medium text-slate-300">
 						{resource.materialType}
 					</span>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
 	ArrowUpDown,
 	Info,
@@ -52,6 +52,14 @@ export default function NotesLibrary() {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 	const [demoNotice, setDemoNotice] = useState<string | null>(null);
+
+	useEffect(() => {
+		const params = new URLSearchParams(window.location.search);
+		const chapterParam = params.get("chapter");
+		if (chapterParam && NOTE_CHAPTERS.includes(chapterParam as NoteChapter)) {
+			setSelectedChapters([chapterParam as NoteChapter]);
+		}
+	}, []);
 
 	const chapterCounts = useMemo(
 		() => countByField(SAMPLE_NOTES, NOTE_CHAPTERS, (item) => item.chapter),

@@ -1,12 +1,5 @@
-export type ChapterIconName =
-	| "Percent"
-	| "TrendingUp"
-	| "Scale"
-	| "Hash"
-	| "Clock"
-	| "Gauge"
-	| "Sigma"
-	| "Triangle";
+import { CHAPTERS_DATA, getChapterHref, type ChapterIconName } from "./chapters";
+export type { ChapterIconName };
 
 export interface NavItem {
 	id: string;
@@ -45,69 +38,18 @@ export interface YouTubeClassItem {
 export const NAV_ITEMS: NavItem[] = [
 	{ id: "home", label: "Home", href: "/" },
 	{ id: "notes", label: "Notes", href: "/notes/" },
-	{ id: "chapters", label: "Chapters", href: "/#chapters" },
+	{ id: "chapters", label: "Chapters", href: "/chapters/" },
 	{ id: "classes", label: "YouTube Classes", href: "/#youtube-classes" },
 	{ id: "about", label: "About", href: "#about" },
 ];
 
-export const CHAPTERS: ChapterItem[] = [
-	{
-		id: "percentage",
-		title: "Percentage",
-		subtitle: "Fraction conversions, successive change, and exam shortcuts",
-		icon: "Percent",
-		href: "#chapters",
-	},
-	{
-		id: "profit-loss",
-		title: "Profit & Loss",
-		subtitle: "Cost price, selling price, discounts, and dishonest dealer problems",
-		icon: "TrendingUp",
-		href: "#chapters",
-	},
-	{
-		id: "ratio-proportion",
-		title: "Ratio & Proportion",
-		subtitle: "Compound ratios, partnerships, mixtures, and age variations",
-		icon: "Scale",
-		href: "#chapters",
-	},
-	{
-		id: "number-system",
-		title: "Number System",
-		subtitle: "Divisibility rules, remainders, unit digits, and HCF/LCM",
-		icon: "Hash",
-		href: "#chapters",
-	},
-	{
-		id: "time-work",
-		title: "Time & Work",
-		subtitle: "Work efficiency, alternate days, pipes, cisterns, and wages",
-		icon: "Clock",
-		href: "#chapters",
-	},
-	{
-		id: "time-speed-distance",
-		title: "Time Speed Distance",
-		subtitle: "Relative motion, trains, boats & streams, and circular tracks",
-		icon: "Gauge",
-		href: "#chapters",
-	},
-	{
-		id: "algebra",
-		title: "Algebra",
-		subtitle: "Standard identities, surds, indices, and value-putting methods",
-		icon: "Sigma",
-		href: "#chapters",
-	},
-	{
-		id: "geometry",
-		title: "Geometry",
-		subtitle: "Lines, triangles, congruence, circles, and cyclic properties",
-		icon: "Triangle",
-		href: "#chapters",
-	},
-];
+export const CHAPTERS: ChapterItem[] = CHAPTERS_DATA.map((chapter) => ({
+	id: chapter.id,
+	title: chapter.name,
+	subtitle: chapter.description,
+	icon: chapter.icon ?? "Percent",
+	href: getChapterHref(chapter.slug),
+}));
 
 export const SAMPLE_UPLOADS: SampleUploadItem[] = [
 	{
