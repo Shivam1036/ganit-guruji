@@ -1,0 +1,80 @@
+---
+import { PlaySquare, Sigma } from "lucide-react";
+import { NAV_ITEMS } from "../data/homepage";
+---
+
+<footer id="about" class="bg-[#060A15] py-14">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+			<!-- Branding & About -->
+			<div>
+				<a
+					href="#top"
+					class="inline-flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+				>
+					<span
+						class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 text-white"
+					>
+						<Sigma className="h-5 w-5" aria-hidden="true" />
+					</span>
+					<span class="text-lg font-bold tracking-tight text-white">
+						Ganit{" "}
+						<span class="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
+							Guru
+						</span>
+					</span>
+				</a>
+				<p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+					A free mathematics learning hub built to help SSC CGL, CHSL, CPO, and MTS
+					aspirants build strong fundamentals, speed, and exam confidence.
+				</p>
+			</div>
+
+			<!-- Quick Links -->
+			<div>
+				<h2 class="text-xs font-semibold tracking-widest text-slate-300 uppercase">
+					Quick Links
+				</h2>
+				<ul class="mt-4 space-y-2.5 text-sm">
+					{
+						NAV_ITEMS.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="text-slate-400 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<!-- YouTube Placeholder -->
+			<div>
+				<h2 class="text-xs font-semibold tracking-widest text-slate-300 uppercase">
+					Video Channel
+				</h2>
+				<p class="mt-4 text-sm text-slate-400">
+					Video lectures and chapter walkthroughs will be linked here soon.
+				</p>
+				<a
+					href="#youtube-classes"
+					aria-label="YouTube channel placeholder link"
+					class="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-violet-400/40 hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+				>
+					<PlaySquare className="h-4 w-4 text-violet-400" aria-hidden="true" />
+					<span>YouTube Channel (Placeholder)</span>
+				</a>
+			</div>
+		</div>
+
+		<div
+			class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row"
+		>
+			<p>&copy; {new Date().getFullYear()} Ganit Guru. All rights reserved.</p>
+			<p>Free Educational Initiative &middot; Mathematics for SSC Aspirants</p>
+		</div>
+	</div>
+</footer>

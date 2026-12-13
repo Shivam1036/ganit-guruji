@@ -1,0 +1,83 @@
+---
+import { ArrowRight, Play, PlaySquare, Video } from "lucide-react";
+import { YOUTUBE_CLASSES } from "../data/homepage";
+---
+
+<section id="youtube-classes" class="border-b border-white/10 py-16 sm:py-24">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+			<div>
+				<p class="text-xs font-semibold tracking-widest text-blue-400 uppercase">
+					Video Learning
+				</p>
+				<h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+					YouTube Classes
+				</h2>
+				<p class="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
+					Concept lectures and rapid SSC problem-solving sessions designed to pair with
+					your chapter notes.
+				</p>
+			</div>
+
+			<a
+				href="#youtube-classes"
+				aria-label="View All Classes (placeholder link)"
+				class="group inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:border-blue-400/40 hover:bg-blue-500/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+			>
+				<PlaySquare className="h-4 w-4 text-blue-400" aria-hidden="true" />
+				<span>View All Classes</span>
+				<ArrowRight
+					className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white"
+					aria-hidden="true"
+				/>
+			</a>
+		</div>
+
+		<div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+			{
+				YOUTUBE_CLASSES.map((video) => (
+					<article class="group overflow-hidden rounded-2xl border border-white/10 bg-[#0D1428]/85 transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/40 hover:bg-[#111A33] hover:shadow-xl hover:shadow-blue-950/50">
+						<!-- Placeholder video thumbnail -->
+						<div class="relative flex aspect-video items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#0E1730] via-[#131C3A] to-[#1D1538]">
+							<div
+								class="pointer-events-none absolute inset-0 opacity-30"
+								style="background-image: radial-gradient(circle at 25% 25%, rgba(59,130,246,0.35), transparent 50%), radial-gradient(circle at 75% 75%, rgba(139,92,246,0.35), transparent 50%);"
+								aria-hidden="true"
+							/>
+
+							<div class="relative flex flex-col items-center gap-3 px-6 text-center">
+								<div class="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-lg shadow-blue-600/30 transition-transform duration-300 group-hover:scale-110">
+									<Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
+								</div>
+								<span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#080D1B]/70 px-3 py-1 text-xs font-medium text-slate-300 backdrop-blur-sm">
+									<Video className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+									{video.durationLabel}
+								</span>
+							</div>
+
+							<span class="absolute left-4 top-4 rounded-lg border border-blue-400/25 bg-[#080D1B]/80 px-2.5 py-1 text-xs font-semibold text-blue-300 backdrop-blur-sm">
+								{video.chapter}
+							</span>
+							<span class="absolute right-4 top-4 rounded-lg border border-white/10 bg-[#080D1B]/80 px-2.5 py-1 text-xs font-medium text-slate-300 backdrop-blur-sm">
+								{video.examTag}
+							</span>
+						</div>
+
+						<div class="p-6">
+							<h3 class="text-xl font-semibold text-white transition-colors group-hover:text-blue-200">
+								{video.title}
+							</h3>
+							<p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+								{video.description}
+							</p>
+							<div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-400">
+								<span>Temporary class preview card</span>
+								<span class="font-medium text-blue-300">Link coming soon</span>
+							</div>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
