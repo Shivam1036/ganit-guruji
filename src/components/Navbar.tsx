@@ -32,7 +32,7 @@ export default function Navbar({ initialActiveId = "home" }: NavbarProps) {
 				className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
 			>
 				<a
-					href="#top"
+					href="/"
 					onClick={() => handleNavClick("home")}
 					className="group inline-flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
 				>

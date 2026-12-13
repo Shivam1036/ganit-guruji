@@ -43,10 +43,10 @@ export interface YouTubeClassItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-	{ id: "home", label: "Home", href: "#top" },
-	{ id: "notes", label: "Notes", href: "#latest-uploads" },
-	{ id: "chapters", label: "Chapters", href: "#chapters" },
-	{ id: "classes", label: "YouTube Classes", href: "#youtube-classes" },
+	{ id: "home", label: "Home", href: "/" },
+	{ id: "notes", label: "Notes", href: "/notes/" },
+	{ id: "chapters", label: "Chapters", href: "/#chapters" },
+	{ id: "classes", label: "YouTube Classes", href: "/#youtube-classes" },
 	{ id: "about", label: "About", href: "#about" },
 ];
 
